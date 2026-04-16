@@ -38,9 +38,8 @@
 | `requester_id` | INT | FK, NOT NULL | 친구 요청을 보낸 유저 |
 | `receiver_id` | INT | FK, NOT NULL | 친구 요청을 받은 유저 |
 | `status` | ENUM | PENDING, ACCEPTED, BLOCKED | 관계 상태 (대기, 승인, 차단) |
-| **Unique Key** | `unique_relationship` | (requester_id, receiver_id) | 중복
-요청 방지 |
-| **Index** | `idx_receiver_lookup` | (receiver_id, requester_id) | 수신함 조회 성능 최적화 |
+| **Unique Key** | `unique_relationship` | (requester_id, receiver_id) | 중복 요청 방지 |
+| **Index** | `idx_receiver_lookup` | (receiver_id, requester_id) | 친구창 조회 성능 최적화 |
 ---
 ### 콘텐츠 관리 (Content Management)
 #### **`daily_entry`**
@@ -55,8 +54,7 @@
 | `aiComment` | TEXT | - | AI의 피드백 코멘트 |
 | `emotionScore` | FLOAT | - | 감정 분석 점수 |
 | `photoUrls` | TEXT | - | 첨부된 이미지 경로들 |
-| **Unique Key** | `unique_user_date` | (user_id, date) | 유저당 하루 한 개의 일
-기 |
+| **Unique Key** | `unique_user_date` | (user_id, date) | 유저당 하루 한 개의 일기 |
 #### **`memo`**
 특정 룸(Room) 기반의 타임라인 메모 데이터입니다.
 | Column | Type | Constraints | Description |
@@ -90,8 +88,7 @@
 | `emotionAnalysis`| JSON | - | 주간 감정 변화 통계 데이터 |
 | `insights` | JSON | - | AI가 분석한 한 주간의 통찰 |
 | `summary` | JSON | - | 전체 요약 내용 |
-| **Unique Key** | `unique_user_week` | (user_id, startDate) | 유저/주차별 고유
-리포트 |
+| **Unique Key** | `unique_user_week` | (user_id, startDate) | 유저/주차별 고유 리포트 |
 ---
 ## 3. SQL 제약 사항 (Constraints)
 * **CASCADE DELETE**: `users` 테이블의 레코드가 삭제될 경우, 연관된 모든 하위 데이터가 자
