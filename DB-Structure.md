@@ -15,11 +15,11 @@
 시스템의 핵심 계정 정보입니다.
 | Column | Type | Constraints | Description |
 | :--- | :--- | :--- | :--- |
-| `id` | INT | PK, AUTO_INCREMENT | 고유 사용자 ID |
+| `id` | INT | PK, AUTO_INCREMENT | 서버 사용자 ID |
 | `email` | VARCHAR(255) | UNIQUE, NOT NULL | 로그인용 이메일 |
 | `password_hash` | VARCHAR(255) | NOT NULL | 암호화된 비밀번호 |
 | `nickname` | VARCHAR(50) | UNIQUE, NOT NULL | 앱 내 표시될 이름 |
-| `profile_image_url`| VARCHAR(500) | NULL | 프로필 이미지 저장 경로 |
+| `profile_image_url`| VARCHAR(500) | NULL | 프로필 이미지 서버 저장 경로 |
 | `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 계정 생성 일시 |
 #### **`user_info`**
 사용자의 활동 통계 및 연속 달성 기록(Streak)을 관리하는 보조 테이블입니다.
@@ -40,8 +40,7 @@
 | `status` | ENUM | PENDING, ACCEPTED, BLOCKED | 관계 상태 (대기, 승인, 차단) |
 | **Unique Key** | `unique_relationship` | (requester_id, receiver_id) | 중복
 요청 방지 |
-| **Index** | `idx_receiver_lookup` | (receiver_id, requester_id) | 수신함 조
-회 성능 최적화 |
+| **Index** | `idx_receiver_lookup` | (receiver_id, requester_id) | 수신함 조회 성능 최적화 |
 ---
 ### 콘텐츠 관리 (Content Management)
 #### **`daily_entry`**
