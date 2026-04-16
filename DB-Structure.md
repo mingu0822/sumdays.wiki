@@ -1,13 +1,13 @@
 # Database Schema Documentation
 이 문서는 **sumdays** 프로젝트의 데이터베이스 구조와 각 테이블의 역할 및 관계를 정의합니다.
 ## 1. 개요 (Overview)
-- `users` : 모든 사용자 기본 정보
-- `user_info` : 사용자별 통계성 정보
-- `friendship` : 사용자 간 친구 요청/수락/차단 관계
-- `daily_entry` : 사용자 일기
-- `memo` : 사용자 메모
-- `week_summary` : 주간 요약 결과
-- `user_style` : 사용자 글쓰기 스타일 정보
+- `users` : 유저 기본 정보 / row - 유저 1명
+- `user_info` : 유저 활동 정보 / row - 유저 1명
+- `friendship` : 유저 간 친구 관계 (진행중 / 요청중 / 거절) / row - (유저, 유저)
+- `daily_entry` : 일기 / row - 일기 1개
+- `memo` : 사용자 메모 / row - 메모 1개
+- `week_summary` : 주간 요약 결과 / row - 1주차 통계
+- `user_style` : 사용자 글쓰기 스타일 정보 / 스타일 1개
 ---
 ## 2. 테이블 상세 정의 (Table Details)
 ### 사용자 관리 (User Management)
