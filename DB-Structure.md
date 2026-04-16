@@ -1,24 +1,100 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>📚 Sumdays Database Schema</h1><h2>1. Overview</h2><p>Sumdays는 사용자의 일기 기록, 감정 분석, 주간 요약, 그리고 친구 기반 소셜 기능을 제공하는 애플리케이션이다.<br>이 문서는 해당 기능들을 지원하는 데이터베이스 구조를 정의한다.</p><hr><h2>2. Core Domains</h2><ul><li><p><strong>Users</strong>: 사용자 계정 및 프로필</p></li><li><p><strong>User Info</strong>: 사용자 통계 (일기 수, streak 등)</p></li><li><p><strong>Friendship</strong>: 친구 요청 및 관계 상태</p></li><li><p><strong>Daily Entry</strong>: 일기 데이터</p></li><li><p><strong>Memo</strong>: 메모 기능</p></li><li><p><strong>Weekly Summary</strong>: 주간 요약</p></li><li><p><strong>User Style</strong>: 사용자 글쓰기 스타일</p></li></ul><hr><h2>3. Entity Relationships</h2><pre><code class="language-mermaid">erDiagram
-    users ||--|| user_info : has
-    users ||--o{ daily_entry : writes
-    users ||--o{ memo : owns
-    users ||--o{ week_summary : has
-    users ||--o{ user_style : has
-    users ||--o{ friendship : sends
-    users ||--o{ friendship : receives
-</code></pre><hr><h2>4. Tables</h2><hr><h3>🔹 users</h3><h4>Purpose</h4><p>사용자의 기본 계정 및 프로필 정보를 저장한다.</p><h4>Columns</h4>
-Column | Type | Constraints | Description
--- | -- | -- | --
-id | INT | PK, AUTO_INCREMENT | 사용자 ID
-email | VARCHAR(255) | UNIQUE, NOT NULL | 이메일
-password_hash | VARCHAR(255) | NOT NULL | 비밀번호 해시
-nickname | VARCHAR(50) | UNIQUE, NOT NULL | 닉네임
-profile_image_url | VARCHAR(500) | NULL | 프로필 이미지
-created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 생성 시각
-updated_at | TIMESTAMP | ON UPDATE | 수정 시각
-
-<h4>Constraints</h4><ul><li><p>UNIQUE(user_id, startDate)</p></li></ul><h4>Notes</h4><ul><li><p>JSON 구조 문서화 필요</p></li><li><p>날짜 타입 개선 가능</p></li></ul><hr><h2>5. Design Notes</h2><ul><li><p>날짜 필드가 VARCHAR → 향후 DATE 전환 고려</p></li><li><p>user_info는 캐시 테이블</p></li><li><p>friendship은 방향성 구조</p></li><li><p>memo는 단일 레코드 구조 (확장 제한 있음)</p></li></ul><hr><h2>6. Future Extensions</h2><ul><li><p>friendship: REJECTED, MUTE 등 추가</p></li><li><p>daily_entry: 이미지 테이블 분리</p></li><li><p>memo: 다중 메모 구조 확장</p></li><li><p>social feed 기능 추가 가능</p></li><li><p>week_summary JSON 구조 정규화 가능</p></li></ul><hr><h2>7. Summary</h2><p>이 DB는 다음 원칙으로 설계됨:</p><ul><li><p>데이터 정합성 유지 (FK + UNIQUE)</p></li><li><p>확장 가능성 고려 (ENUM, JSON)</p></li><li><p>성능 고려 (캐시 테이블 user_info)</p></li><li><p>소셜 기능 확장 대비 (friendship 구조)</p></li></ul><hr></body></html><!--EndFragment-->
-</body>
-</html>
+# Database Schema Documentation
+이 문서는 **sumdays** 프로젝트의 데이터베이스 구조와 각 테이블의 역할 및 관계를 정의합니다.
+## 1. 개요 (Overview)
+* **기본 원칙**: 모든 사용자 관련 데이터는 `users` 테이블의 `id`를 외래키(`user_id`)로
+참조합니다.
+* **무결성 제약**: 사용자 삭제(`ON DELETE CASCADE`) 시 해당 사용자와 연결된 모든 데이터
+(일기, 메모, 스타일, 통계)는 자동으로 삭제됩니다.
+* **데이터 형식**: 날짜 관련 필드는 앱 서비스의 유연성을 위해 `VARCHAR(50)` 형식을 사용합니
+다.
+---
+## 2. 테이블 상세 정의 (Table Details)
+### 사용자 관리 (User Management)
+#### **`users`**
+시스템의 핵심 계정 정보입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | INT | PK, AUTO_INCREMENT | 고유 사용자 ID |
+| `email` | VARCHAR(255) | UNIQUE, NOT NULL | 로그인용 이메일 |
+| `password_hash` | VARCHAR(255) | NOT NULL | 암호화된 비밀번호 |
+| `nickname` | VARCHAR(50) | UNIQUE, NOT NULL | 앱 내 표시될 이름 |
+| `profile_image_url`| VARCHAR(500) | NULL | 프로필 이미지 저장 경로 |
+| `created_at` | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 계정 생성 일시 |
+#### **`user_info`**
+사용자의 활동 통계 및 연속 달성 기록(Streak)을 관리하는 보조 테이블입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `user_id` | INT | PK, FK | `users(id)` 참조 |
+| `count_diaries` | INT | NOT NULL, DEFAULT 0 | 작성한 총 일기 개수 |
+| `last_diary_update_date`| VARCHAR(50) | NULL | 마지막 일기 작성 날짜 |
+| `count_weekly_summaries`| INT | NOT NULL, DEFAULT 0 | 생성된 주간 리포트 개수 |
+| `streak` | INT | NOT NULL, DEFAULT 0 | 연속 작성 기록 (불 아이콘) |
+#### **`friendship`**
+사용자 간의 친구 관계 및 상태를 관리합니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | INT | PK, AUTO_INCREMENT | 관계 고유 ID |
+| `requester_id` | INT | FK, NOT NULL | 친구 요청을 보낸 유저 |
+| `receiver_id` | INT | FK, NOT NULL | 친구 요청을 받은 유저 |
+| `status` | ENUM | PENDING, ACCEPTED, BLOCKED | 관계 상태 (대기, 승인, 차단) |
+| **Unique Key** | `unique_relationship` | (requester_id, receiver_id) | 중복
+요청 방지 |
+| **Index** | `idx_receiver_lookup` | (receiver_id, requester_id) | 수신함 조
+회 성능 최적화 |
+---
+### 콘텐츠 관리 (Content Management)
+#### **`daily_entry`**
+사용자가 작성한 일기와 AI 분석 결과가 저장되는 핵심 테이블입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `id` | INT | PK, AUTO_INCREMENT | 일기 고유 ID |
+| `user_id` | INT | FK, NOT NULL | 작성자 ID |
+| `date` | VARCHAR(50) | NOT NULL | 작성 날짜 (YYYY-MM-DD) |
+| `diary` | TEXT | - | 일기 본문 내용 |
+| `keywords` | TEXT | - | AI 추출 키워드 |
+| `aiComment` | TEXT | - | AI의 피드백 코멘트 |
+| `emotionScore` | FLOAT | - | 감정 분석 점수 |
+| `photoUrls` | TEXT | - | 첨부된 이미지 경로들 |
+| **Unique Key** | `unique_user_date` | (user_id, date) | 유저당 하루 한 개의 일
+기 |
+#### **`memo`**
+특정 룸(Room) 기반의 타임라인 메모 데이터입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `user_id` | INT | FK, NOT NULL | 작성자 ID |
+| `room_id` | INT | NOT NULL | 메모가 속한 방 번호 |
+| `content` | TEXT | - | 메모 내용 |
+| `memo_order` | INT | - | 노출 순서 정렬용 |
+| **Unique Key** | `unique_user_room` | (user_id, room_id) | 유저/룸별 고유 식별
+|
+---
+### AI 분석 및 통계 (AI & Statistics)
+#### **`user_style`**
+사용자별 커스텀 AI 문체(Style) 설정값입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `user_id` | INT | FK, NOT NULL | 사용자 ID |
+| `styleId` | INT | NOT NULL | 스타일 고유 번호 |
+| `styleName` | VARCHAR(255) | NOT NULL | 스타일 이름 |
+| `styleVector` | JSON | - | AI 임베딩 벡터 데이터 |
+| `stylePrompt` | JSON | - | AI 생성용 프롬프트 구성 요소 |
+| **Unique Key** | `unique_user_style` | (user_id, styleId) | 유저당 스타일 중복
+방지 |
+#### **`week_summary`**
+한 주간의 데이터를 집계한 AI 리포트입니다.
+| Column | Type | Constraints | Description |
+| :--- | :--- | :--- | :--- |
+| `user_id` | INT | FK, NOT NULL | 사용자 ID |
+| `startDate` | VARCHAR(50) | NOT NULL | 주의 시작 날짜 |
+| `endDate` | VARCHAR(50) | - | 주의 종료 날짜 |
+| `emotionAnalysis`| JSON | - | 주간 감정 변화 통계 데이터 |
+| `insights` | JSON | - | AI가 분석한 한 주간의 통찰 |
+| `summary` | JSON | - | 전체 요약 내용 |
+| **Unique Key** | `unique_user_week` | (user_id, startDate) | 유저/주차별 고유
+리포트 |
+---
+## 3. SQL 제약 사항 (Constraints)
+* **CASCADE DELETE**: `users` 테이블의 레코드가 삭제될 경우, 연관된 모든 하위 데이터가 자
+동 삭제됩니다.
+* **JSON 데이터**: 복잡한 통계 및 벡터 데이터는 `JSON` 타입을 활용하여 구조적 유연성을 확보
+했습니다.
