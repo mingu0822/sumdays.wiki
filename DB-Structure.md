@@ -1,12 +1,13 @@
 # Database Schema Documentation
 이 문서는 **sumdays** 프로젝트의 데이터베이스 구조와 각 테이블의 역할 및 관계를 정의합니다.
 ## 1. 개요 (Overview)
-* **기본 원칙**: 모든 사용자 관련 데이터는 `users` 테이블의 `id`를 외래키(`user_id`)로
-참조합니다.
-* **무결성 제약**: 사용자 삭제(`ON DELETE CASCADE`) 시 해당 사용자와 연결된 모든 데이터
-(일기, 메모, 스타일, 통계)는 자동으로 삭제됩니다.
-* **데이터 형식**: 날짜 관련 필드는 앱 서비스의 유연성을 위해 `VARCHAR(50)` 형식을 사용합니
-다.
+- `users` : 모든 사용자 기본 정보
+- `user_info` : 사용자별 통계성 정보
+- `friendship` : 사용자 간 친구 요청/수락/차단 관계
+- `daily_entry` : 사용자 일기
+- `memo` : 사용자 메모
+- `week_summary` : 주간 요약 결과
+- `user_style` : 사용자 글쓰기 스타일 정보
 ---
 ## 2. 테이블 상세 정의 (Table Details)
 ### 사용자 관리 (User Management)
