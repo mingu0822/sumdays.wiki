@@ -93,3 +93,94 @@
 | **Unique Key** | `unique_user_week` | (user_id, startDate) | 유저/주차별 고유 리포트 |
 ---
 ## 3. Endpoint 상세 정리
+
+# 🔐 Sumdays API Wiki (Auth & Profile)
+
+**Base URL:** `http://your-server-ip:3000/api/auth`  
+**Description:** 유저 인증 및 프로필 관리를 위한 API 명세입니다. 모든 응답은 `success`와 `message`를 포함하는 JSON 형식입니다.
+
+---
+
+## 1. 🔓 Public Endpoints (인증 불필요)
+
+### 🟢 회원가입 (POST `/signup`)
+* **설명:** 신규 유저를 등록하고 `users`, `user_info` 테이블을 초기화합니다.
+* **Body:**
+    ```json
+    {
+      "email": "user@example.com",
+      "password": "your_password",
+      "nickname": "닉네임"
+    }
+    ```
+* **Success (201):** `{ "success": true, "message": "회원가입 성공!" }`
+* **Error (409):** `{ "success": false, "message": "이미 사용 중인 이메일입니다." }`
+
+### 🔵 로그인 (POST `/login`)
+* **설명:** 이메일/비밀번호 확인 후 JWT 토큰을 발급합니다.
+* **Body:**
+    ```json
+    {
+      "email": "user@example.com",
+      "password": "your_password"
+    }
+    ```
+* **Success (200):**
+    ```json
+    {
+      "success": true,
+      "token": "JWT_ACCESS_TOKEN",
+      "userId": 1,
+      "nickname": "민규"
+    }
+    ```
+
+---
+
+## 2. 🔒 Private Endpoints (Authorization Header 필수)
+> **Header:** `Authorization: Bearer {JWT_TOKEN}`
+
+### 🟡 내 정보 조회 (GET `/me`)
+* **설명:** 현재 유저의 프로필 정보를 조회합니다.
+* **Query Params:**
+    * `includeProfileImage` (boolean): `true`일 경우 사진을 Base64 문자열로 응답에 포함합니다.
+* **Success (200):**
+    ```json
+    {
+      "success": true,
+      "user": {
+        "id": 1,
+        "email": "user@example.com",
+        "nickname": "민규",
+        "createAt": "2026-04-18...",
+        "profileImageBase64": "data:image/jpeg;base64,..."
+      }
+    }
+    ```
+
+### 🟠 비밀번호 변경 (PUT `/password`)
+* **설명:** 현재 비밀번호 확인 후 새 비밀번호로 업데이트합니다.
+* **Body:**
+    ```json
+    {
+      "currentPassword": "old_password",
+      "newPassword": "new_password"
+    }
+    ```
+
+### 🟠 닉네임 변경 (PUT `/nickname`)
+* **설명:** 중복 확인 후 유저 닉네임을 수정합니다.
+* **Body:** `{ "newNickname": "새로운닉네임" }`
+* **Success (200):** `{ "success": true, "newNickname": "새로운닉네임" }`
+
+### 🔴 프로필 사진 업로드 (POST `/profile-image`)
+* **설명:** 서버에 이미지 파일을 저장하고 경로를 업데이트합니다.
+* **Request:** `Multipart/form-data`
+    * `profileImage`: 이미지 파일 (File)
+* **Success (200):** `{ "success": true, "profileImageUrl": "/profile/파일명.jpg" }`
+
+---
+
+## 📝 비고 (Notes)
+- **에러 처리:** 모든 서버 에러는 `500` 상태코드와 함께 `{ "success": false, "message": "서버 내부 오류" }`를 반환합니다.
+- **사진 데이터:** `profileImageBase64`는 안드로이드 로컬 저장을 위해 최초 1회 혹은 변경 시에만 `includeProfileImage=true` 옵션으로 호출하는 것을 권장합니다.
