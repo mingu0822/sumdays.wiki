@@ -30,6 +30,8 @@
 | `last_diary_update_date`| VARCHAR(50) | NULL | 마지막 일기 작성 날짜 |
 | `count_weekly_summaries`| INT | NOT NULL, DEFAULT 0 | 생성된 주간 리포트 개수 |
 | `streak` | INT | NOT NULL, DEFAULT 0 | 연속 작성 기록 (불 아이콘) |
+회원가입시 col 추가
+
 #### **`friendship`**
 사용자 간의 친구 관계 및 상태를 관리합니다.
 | Column | Type | Constraints | Description |
@@ -90,8 +92,4 @@
 | `summary` | JSON | - | 전체 요약 내용 |
 | **Unique Key** | `unique_user_week` | (user_id, startDate) | 유저/주차별 고유 리포트 |
 ---
-## 3. SQL 제약 사항 (Constraints)
-* **CASCADE DELETE**: `users` 테이블의 레코드가 삭제될 경우, 연관된 모든 하위 데이터가 자
-동 삭제됩니다.
-* **JSON 데이터**: 복잡한 통계 및 벡터 데이터는 `JSON` 타입을 활용하여 구조적 유연성을 확보
-했습니다.
+## 3. Endpoint 상세 정리
