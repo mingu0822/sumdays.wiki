@@ -252,6 +252,7 @@
 |--------|------|--------|------|
 | 404 | REQUEST_NOT_FOUND | 취소할 요청이 없습니다 | null |
 | 500 | INTERNAL_SERVER_ERROR | Database delete failed | null |
+</details>
 
 </details>
 ---
