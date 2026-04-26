@@ -260,9 +260,7 @@
 ## ⚖️ 2. 친구 요청 처리
 
 <details>
-<summary><b>3. 친구 요청 처리 (Accept / Reject)</b></summary>
-
-## 🟠 요청 처리 (PATCH `/api/friend/requests`)
+<summary><b>2-1. 친구 요청 처리 (PATCH `/api/friend/requests`)</b></summary>
 
 ### 📥 Request
 
@@ -290,17 +288,6 @@
 | 409 | ALREADY_PROCESSED | 이미 처리된 요청입니다 | null |
 | 400 | INVALID_ACTION | 올바르지 않은 요청 처리 방식입니다 | null |
 | 500 | INTERNAL_SERVER_ERROR | Database update failed | null |
-
----
-
-### 📦 Response Format
-
-{
-  "success": boolean,
-  "code": "STRING_CODE",
-  "message": "설명",
-  "data": null
-}
 
 </details>
 ---
