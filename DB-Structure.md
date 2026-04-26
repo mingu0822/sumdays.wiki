@@ -295,16 +295,32 @@
 ## 📋 3. 목록 조회
 
 <details>
-<summary><b>3-1. 요청 목록</b></summary>
+<summary><b>4. 친구 요청 목록 조회</b></summary>
 
-GET `/api/friend/requests`
+## 🟡 요청 목록 조회 (GET `/api/friend/requests`)
 
-Response:
-{
-  "success": true,
-  "received": [],
-  "sent": []
-}
+### 📥 Request
+
+| Field | Type | Description |
+|------|------|-------------|
+| - | - | 인증된 사용자 기준으로 조회 |
+
+---
+
+### ✅ Success
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 200 | REQUEST_LIST_FETCHED | 요청 목록 조회 성공 | `{ received: [], sent: [] }` |
+
+---
+
+### ❌ Error
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 500 | INTERNAL_SERVER_ERROR | 대기 중인 요청 조회 실패 | null |
+
 
 </details>
 
