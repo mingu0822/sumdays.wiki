@@ -228,7 +228,7 @@
 ---
 
 <details>
-<summary><b>2. 보낸 친구 요청 취소 (DELETE `/api/friend/request/cancel`)</b></summary>
+<summary><b>1-2. 보낸 친구 요청 취소 (DELETE `/api/friend/request/cancel`)</b></summary>
 
 ### 📥 Request
 
