@@ -295,15 +295,13 @@
 ## 📋 3. 목록 조회
 
 <details>
-<summary><b>4. 친구 요청 목록 조회</b></summary>
-
-## 🟡 요청 목록 조회 (GET `/api/friend/requests`)
+<summary><b>3-1. 친구 요청 목록 조회 (GET `/api/friend/requests`)</b></summary>
 
 ### 📥 Request
 
 | Field | Type | Description |
 |------|------|-------------|
-| - | - | 인증된 사용자 기준으로 조회 |
+| - | - | - |
 
 ---
 
@@ -311,7 +309,15 @@
 
 | Status | Code | Message | Data |
 |--------|------|--------|------|
-| 200 | REQUEST_LIST_FETCHED | 요청 목록 조회 성공 | `{ received: [], sent: [] }` |
+| 200 | REQUEST_LIST_FETCHED | 요청 목록 조회 성공 | `{ received: [], sent: []}` |
+
+📦 Data Structure
+
+| Field | Type | Description |
+|------|------|-------------|
+| id | number | 유저 ID |
+| nickname | string | 유저 닉네임 |
+| profile_image_url | string \ null | 프로필 이미지 URL |
 
 ---
 
