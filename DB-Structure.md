@@ -191,11 +191,7 @@
 
 # 🤝 Friend API
 
-## 🔒 [Group] 친구 관리 (인증 필요)
-> Header: Authorization: Bearer {JWT_TOKEN}
-
----
-
+<details>
 ## 📩 1. 친구 요청 관리
 
 <details>
@@ -317,4 +313,5 @@ Response:
   "message": "삭제 완료"
 }
 
+</details>
 </details>
