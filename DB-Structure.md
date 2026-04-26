@@ -187,3 +187,134 @@
 ## 📝 비고 (Notes)
 - **효율성:** `profileImageBase64`는 데이터 용량이 크므로, 앱 내 로직에 따라 필요한 시점(첫 로그인 등)에만 `includeProfileImage=true`를 사용하세요.
 - **확장 예정:** 계정 탈퇴(`withdraw`), 닉네임 중복 체크(`check-nickname`) 추가 예정.
+
+
+# 🤝 Friend API
+
+## 🔒 [Group] 친구 관리 (인증 필요)
+> Header: Authorization: Bearer {JWT_TOKEN}
+
+---
+
+## 📩 1. 친구 요청 관리
+
+<details>
+<summary><b>1-1. 친구 요청 보내기</b></summary>
+
+### 🟡 친구 요청 (POST `/api/friend/request`)
+설명: 이메일을 통해 상대방에게 친구 요청을 보냅니다.
+
+Body:
+{
+  "receiverEmail": "example@email.com"
+}
+
+Success (201):
+{
+  "message": "친구 요청 완료"
+}
+
+예외:
+- 사용자 없음 → 404
+- 자기 자신 → 400
+- 이미 친구 → 409
+- 이미 요청 → 409
+- 상대가 이미 요청 → 자동 수락
+
+</details>
+
+---
+
+<details>
+<summary><b>1-2. 친구 요청 취소</b></summary>
+
+### 🔴 요청 취소 (DELETE `/api/friend/request/cancel`)
+설명: 내가 보낸 친구 요청 취소
+
+Body:
+{
+  "receiverId": 2
+}
+
+Success:
+{
+  "message": "요청 취소 완료"
+}
+
+</details>
+
+---
+
+## ⚖️ 2. 친구 요청 처리
+
+<details>
+<summary><b>2-1. 요청 수락 / 거절</b></summary>
+
+### 🟠 요청 처리 (PATCH `/api/friend/request/:id`)
+
+Body:
+{
+  "action": "ACCEPT"
+}
+
+또는
+
+{
+  "action": "REJECT"
+}
+
+Success:
+{
+  "message": "처리 완료"
+}
+
+</details>
+
+---
+
+## 📋 3. 목록 조회
+
+<details>
+<summary><b>3-1. 요청 목록</b></summary>
+
+GET `/api/friend/requests`
+
+Response:
+{
+  "success": true,
+  "received": [],
+  "sent": []
+}
+
+</details>
+
+---
+
+<details>
+<summary><b>3-2. 친구 목록</b></summary>
+
+GET `/api/friend/friends`
+
+Response:
+{
+  "success": true,
+  "friends": []
+}
+
+</details>
+
+---
+
+## 🗑️ 4. 친구 삭제
+
+<details>
+<summary><b>4-1. 친구 삭제</b></summary>
+
+DELETE `/api/friend/friends/:friendId`
+
+Response:
+{
+  "message": "삭제 완료"
+}
+
+</details>
