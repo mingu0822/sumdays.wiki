@@ -260,28 +260,49 @@
 ## ⚖️ 2. 친구 요청 처리
 
 <details>
-<summary><b>2-1. 요청 수락 / 거절</b></summary>
+<summary><b>3. 친구 요청 처리 (Accept / Reject)</b></summary>
 
-### 🟠 요청 처리 (PATCH `/api/friend/request/:id`)
+## 🟠 요청 처리 (PATCH `/api/friend/requests`)
 
-Body:
+### 📥 Request
+
+| Field | Type | Description |
+|------|------|-------------|
+| requesterId | number | 친구 요청을 보낸 유저 ID |
+| action | string | `ACCEPT` 또는 `REJECT` |
+
+---
+
+### ✅ Success
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 200 | REQUEST_ACCEPTED | 친구 수락 완료 | null |
+| 200 | REQUEST_REJECTED | 친구 요청 거절 완료 | null |
+
+---
+
+### ❌ Error
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 403 | INVALID_REQUEST | 유효하지 않은 요청입니다 | null |
+| 409 | ALREADY_PROCESSED | 이미 처리된 요청입니다 | null |
+| 400 | INVALID_ACTION | 올바르지 않은 요청 처리 방식입니다 | null |
+| 500 | INTERNAL_SERVER_ERROR | Database update failed | null |
+
+---
+
+### 📦 Response Format
+
 {
-  "action": "ACCEPT"
-}
-
-또는
-
-{
-  "action": "REJECT"
-}
-
-Success:
-{
-  "message": "처리 완료"
+  "success": boolean,
+  "code": "STRING_CODE",
+  "message": "설명",
+  "data": null
 }
 
 </details>
-
 ---
 
 ## 📋 3. 목록 조회
