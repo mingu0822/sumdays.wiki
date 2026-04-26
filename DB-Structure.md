@@ -227,6 +227,32 @@
 
 ---
 
+<details>
+<summary><b>2. 보낸 친구 요청 취소 (DELETE `/api/friend/request/cancel`)</b></summary>
+
+### 📥 Request
+
+| Field | Type | Description |
+|------|------|-------------|
+| receiverId | number | 요청 취소 대상 유저 ID |
+
+---
+
+### ✅ Success
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 200 | REQUEST_CANCELLED | 요청 취소 완료 | null |
+
+---
+
+### ❌ Error
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 404 | REQUEST_NOT_FOUND | 취소할 요청이 없습니다 | null |
+| 500 | INTERNAL_SERVER_ERROR | Database delete failed | null |
+
 </details>
 ---
 
