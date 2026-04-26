@@ -196,9 +196,7 @@
 ## 📩 1. 친구 요청 관리
 
 <details>
-<summary><b>1-1. 친구 요청 보내기</b></summary>
-
-### 🟡 친구 요청 (POST `/api/friend/request`)
+<summary><b>1-1. 친구 요청 보내기 (POST `/api/friend/request`)</b></summary>
 
 ### 📥 Request
 
