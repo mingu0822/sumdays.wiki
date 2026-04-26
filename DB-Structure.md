@@ -199,43 +199,43 @@
 <summary><b>1-1. 친구 요청 보내기</b></summary>
 
 ### 🟡 친구 요청 (POST `/api/friend/request`)
-설명: 이메일을 통해 상대방에게 친구 요청을 보냅니다.
 
-Body:
-{
-  "receiverEmail": "example@email.com"
-}
+### 📥 Request
 
-Success (201):
-{
-  "message": "친구 요청 완료"
-}
-
-예외:
-- 사용자 없음 → 404
-- 자기 자신 → 400
-- 이미 친구 → 409
-- 이미 요청 → 409
-- 상대가 이미 요청 → 자동 수락
-
-</details>
+| Field | Type | Description |
+|------|------|-------------|
+| receiverEmail | string | 친구 요청 대상 이메일 |
 
 ---
 
-<details>
-<summary><b>1-2. 친구 요청 취소</b></summary>
+### ✅ Success
 
-### 🔴 요청 취소 (DELETE `/api/friend/request/cancel`)
-설명: 내가 보낸 친구 요청 취소
+| Status | Code | Message |
+|--------|------|--------|
+| 201 | REQUEST_SENT | 친구 요청 완료 |
+| 200 | AUTO_ACCEPTED | 상대방의 요청이 있어 즉시 친구가 되었습니다 |
 
-Body:
+---
+
+### ❌ Error
+
+| Status | Code | Message |
+|--------|------|--------|
+| 404 | USER_NOT_FOUND | 존재하지 않는 사용자입니다 |
+| 400 | SELF_REQUEST | 자기 자신에게 요청할 수 없습니다 |
+| 409 | ALREADY_FRIEND | 이미 친구 상태입니다 |
+| 409 | REQUEST_ALREADY_SENT | 상대방의 수락을 기다리는 중입니다 |
+| 409 | ALREADY_REJECTED | 이미 거절된 요청입니다 |
+
+---
+
+### 📦 Response Format
+
 {
-  "receiverId": 2
-}
-
-Success:
-{
-  "message": "요청 취소 완료"
+  "success": boolean,
+  "code": "STRING_CODE",
+  "message": "설명",
+  "data": null
 }
 
 </details>
