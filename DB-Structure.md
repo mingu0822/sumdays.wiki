@@ -192,6 +192,7 @@
 # 🤝 Friend API
 
 <details>
+
 ## 📩 1. 친구 요청 관리
 
 <details>
