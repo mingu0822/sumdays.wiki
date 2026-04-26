@@ -333,15 +333,35 @@
 ---
 
 <details>
-<summary><b>3-2. 친구 목록</b></summary>
+<summary><b>3-2. 친구 목록 조회 (GET `/api/friend/friends`)</b></summary>
 
-GET `/api/friend/friends`
+### ✅ Success
 
-Response:
-{
-  "success": true,
-  "friends": []
-}
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 200 | FRIEND_LIST_FETCHED | 친구 목록 조회 성공 | `FriendDetail[]` |
+
+#### FriendDetail
+
+| Field | Type | Description |
+|------|------|-------------|
+| id | number | 친구 유저 ID |
+| nickname | string | 친구 닉네임 |
+| profileImageUrl | string \| null | 프로필 이미지 URL |
+| createdAt | string | 가입일, `YYYY-MM-DD` 형식 |
+| countDiaries | number | 작성한 일기 수 |
+| streak | number | 유효한 연속 작성일 수 |
+| countWeeklySummaries | number | 생성된 주간 요약 수 |
+| lastDiaryUpdateDate | string \| null | 마지막 일기 작성일 |
+---
+
+### ❌ Error
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 500 | INTERNAL_SERVER_ERROR | 친구 목록 조회 실패 | null |
+
+---
 
 </details>
 
