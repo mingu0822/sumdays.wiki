@@ -224,7 +224,7 @@
 | 409 | ALREADY_FRIEND | 이미 친구 상태입니다 | null |
 | 409 | REQUEST_ALREADY_SENT | 상대방의 수락을 기다리는 중입니다 | null |
 | 409 | ALREADY_REJECTED | 이미 거절된 요청입니다 | null |
-
+</details>
 ---
 
 <details>
@@ -252,7 +252,7 @@
 |--------|------|--------|------|
 | 404 | REQUEST_NOT_FOUND | 취소할 요청이 없습니다 | null |
 | 500 | INTERNAL_SERVER_ERROR | Database delete failed | null |
-</details>
+
 
 </details>
 ---
