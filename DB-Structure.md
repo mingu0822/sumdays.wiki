@@ -210,35 +210,25 @@
 
 ### ✅ Success
 
-| Status | Code | Message |
-|--------|------|--------|
-| 201 | REQUEST_SENT | 친구 요청 완료 |
-| 200 | AUTO_ACCEPTED | 상대방의 요청이 있어 즉시 친구가 되었습니다 |
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 201 | REQUEST_SENT | 친구 요청 완료 | null |
+| 200 | AUTO_ACCEPTED | 상대방의 요청이 있어 즉시 친구가 되었습니다 | null |
 
 ---
 
 ### ❌ Error
 
-| Status | Code | Message |
-|--------|------|--------|
-| 404 | USER_NOT_FOUND | 존재하지 않는 사용자입니다 |
-| 400 | SELF_REQUEST | 자기 자신에게 요청할 수 없습니다 |
-| 409 | ALREADY_FRIEND | 이미 친구 상태입니다 |
-| 409 | REQUEST_ALREADY_SENT | 상대방의 수락을 기다리는 중입니다 |
-| 409 | ALREADY_REJECTED | 이미 거절된 요청입니다 |
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 404 | USER_NOT_FOUND | 존재하지 않는 사용자입니다 | null |
+| 400 | SELF_REQUEST | 자기 자신에게 요청할 수 없습니다 | null |
+| 409 | ALREADY_FRIEND | 이미 친구 상태입니다 | null |
+| 409 | REQUEST_ALREADY_SENT | 상대방의 수락을 기다리는 중입니다 | null |
+| 409 | ALREADY_REJECTED | 이미 거절된 요청입니다 | null |
 
 ---
 
-### 📦 Response Format
-
-{
-  "success": boolean,
-  "code": "STRING_CODE",
-  "message": "설명",
-  "data": null
-}
-
-</details>
 
 ---
 
