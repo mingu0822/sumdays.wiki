@@ -367,17 +367,31 @@
 
 ---
 
-## 🗑️ 4. 친구 삭제
-
 <details>
-<summary><b>4-1. 친구 삭제</b></summary>
+<summary><b>4. 친구 삭제 (DELETE `/api/friend/friends/:friendId`)</b></summary>
 
-DELETE `/api/friend/friends/:friendId`
+### 📥 Request
 
-Response:
-{
-  "message": "삭제 완료"
-}
+| Field | Type | Description |
+|------|------|-------------|
+| friendId | number | 삭제할 친구 유저 ID (body x, param o) |
+
+---
+
+### ✅ Success
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 200 | FRIEND_DELETED | 친구 삭제 완료 | null |
+
+---
+
+### ❌ Error
+
+| Status | Code | Message | Data |
+|--------|------|--------|------|
+| 404 | FRIEND_NOT_FOUND | 삭제할 친구 관계가 없습니다 | null |
+| 500 | INTERNAL_SERVER_ERROR | Database delete failed | null |
 
 </details>
 </details>
