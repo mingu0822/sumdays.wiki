@@ -275,7 +275,7 @@
 
 | Status | Code | Message | Data |
 |--------|------|--------|------|
-| 200 | REQUEST_ACCEPTED | 친구 수락 완료 | null |
+| 200 | REQUEST_ACCEPTED | 친구 수락 완료 | friendInfo |
 | 200 | REQUEST_REJECTED | 친구 요청 거절 완료 | null |
 
 ---
